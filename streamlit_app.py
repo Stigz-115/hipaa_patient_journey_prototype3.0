@@ -155,7 +155,8 @@ def compliance_strip(msg="Aggregated cohort · HIPAA Safe Harbor · No PHI · Ti
     st.markdown(f'<div style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:8px;background:rgba(45,212,191,0.05);border:1px solid rgba(45,212,191,0.2);margin-bottom:18px;"><span style="color:#2dd4bf;">🔒</span><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:#4a6080;">{msg}</span></div>', unsafe_allow_html=True)
 
 def section_header(title, sub=""):
-    st.markdown(f'<h2 style="font-family:\'DM Serif Display\',serif;font-size:1.8rem;color:#e8f0fe;margin:0 0 4px 0;">{title}</h2>{"" if not sub else f\'<p style="font-size:13px;color:#94a3b8;margin:0 0 20px 0;">{sub}</p>"}', unsafe_allow_html=True)
+    sub_html = f'<p style="font-size:13px;color:#94a3b8;margin:0 0 20px 0;">{sub}</p>' if sub else ""
+    st.markdown(f'<h2 style="font-family:DM Serif Display,serif;font-size:1.8rem;color:#e8f0fe;margin:0 0 4px 0;">{title}</h2>{sub_html}', unsafe_allow_html=True)
 
 def ch_color_scale():
     """Altair color scale for channels."""
